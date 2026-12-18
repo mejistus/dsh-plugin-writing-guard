@@ -3,6 +3,12 @@
 [![Awesome DSH Plugin](https://awesome-dsh-plugin.com/badge.svg)](https://awesome-dsh-plugin.com)
 [![CI](https://github.com/xmutfyh/dsh-plugin-writing-guard/actions/workflows/ci.yml/badge.svg)](https://github.com/xmutfyh/dsh-plugin-writing-guard/actions/workflows/ci.yml)
 
+> **DSH 0.3 compatibility fork.** This is a modified fork of
+> [`xmutfyh/dsh-plugin-writing-guard`](https://github.com/xmutfyh/dsh-plugin-writing-guard)
+> for DeepSeek Harness 0.3.0-rc.3, based on upstream v2.0.2. It widens the DSH
+> peer requirements and declares `engines.dsh`. Original work and license:
+> upstream authors, MIT.
+
 **Less explanation. More argument. Preserve the science.**
 
 Writing Guard is a research-paper writing guard for DeepSeek Harness:

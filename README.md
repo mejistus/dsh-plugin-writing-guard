@@ -4,6 +4,12 @@
 [![npm](https://img.shields.io/npm/v/dsh-plugin-writing-guard)](https://www.npmjs.com/package/dsh-plugin-writing-guard)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
+> **DSH 0.3 compatibility fork.** This is a modified fork of
+> [`xmutfyh/dsh-plugin-writing-guard`](https://github.com/xmutfyh/dsh-plugin-writing-guard)
+> for DeepSeek Harness 0.3.0-rc.3, based on upstream v2.0.2. It widens the DSH
+> peer requirements and declares `engines.dsh`. Original work and license:
+> upstream authors, MIT.
+
 ## Scientific Writing & Document Integrity Guard for AI-assisted research
 
 **Less explanation. More argument. Preserve the science.**
