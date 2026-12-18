@@ -31,6 +31,7 @@ import {
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import os from 'node:os'
+import { fileURLToPath } from 'node:url'
 
 declare module '@deepseek-ai/dsh-llm' {
   interface MessageSourceMap {
@@ -43,8 +44,8 @@ export const name = 'dsh-plugin-writing-guard'
 
 export const inject = ['tools']
 
-/** 插件目录（用于定位 word_guard Python 模块） */
-const PLUGIN_DIR = path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Z]:)/, '$1'))
+/** 插件目录（用于定位 word_guard Python 模块；fileURLToPath 正确处理中文等非 ASCII 路径） */
+const PLUGIN_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 
 export type Mode = 'conservative' | 'balanced' | 'strict'
 
@@ -260,7 +261,7 @@ async function readTextFile(filePath: string): Promise<string> {
     try {
       const { execFile } = await import('node:child_process')
       const pythonCmd = process.env.DSH_PYTHON ?? 'python3'
-      const wordGuardCli = path.join(PLUGIN_DIR, 'word_guard', 'cli.py')
+      const wordGuardCli = path.join(PLUGIN_DIR, 'src', 'word_guard', 'cli.py')
       const args = [wordGuardCli, 'audit', filePath]
       return await new Promise<string>((resolve, reject) => {
         execFile(pythonCmd, args, { maxBuffer: 10 * 1024 * 1024, timeout: 30_000 }, (err, stdout) => {
@@ -653,7 +654,7 @@ export function apply(ctx: Context, config: Partial<Config> = {}): void {
   // ---------- Word 文档安全编辑工具（v1.8） ----------
 
   /** Python word_guard 模块路径 */
-  const WORD_GUARD_PATH = path.join(PLUGIN_DIR, 'word_guard', 'cli.py')
+  const WORD_GUARD_PATH = path.join(PLUGIN_DIR, 'src', 'word_guard', 'cli.py')
 
   /** 调用 Python word_guard 模块的辅助函数 */
   async function callWordGuard(command: string, ...extraArgs: string[]): Promise<string> {

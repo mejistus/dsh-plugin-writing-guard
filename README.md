@@ -7,8 +7,9 @@
 > **DSH 0.3 compatibility fork.** This is a modified fork of
 > [`xmutfyh/dsh-plugin-writing-guard`](https://github.com/xmutfyh/dsh-plugin-writing-guard)
 > for DeepSeek Harness 0.3.0-rc.3, based on upstream v2.0.2. It widens the DSH
-> peer requirements and declares `engines.dsh`. Original work and license:
-> upstream authors, MIT.
+> peer requirements and declares `engines.dsh`, and fixes the `word_guard`
+> Python script path (including non-ASCII install paths). Original work and
+> license: upstream authors, MIT.
 
 ## Scientific Writing & Document Integrity Guard for AI-assisted research
 
